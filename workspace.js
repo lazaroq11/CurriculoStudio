@@ -21,3 +21,5 @@ renderForm();
 function switchWorkspaceView(preview){document.body.classList.toggle('workspace-preview-mode',preview);$('#view-edit').setAttribute('aria-pressed',String(!preview));$('#view-preview').setAttribute('aria-pressed',String(preview));window.scrollTo({top:0,behavior:'smooth'});if(preview)requestAnimationFrame(sizePaperPreview);}
 $('#view-edit').addEventListener('click',()=>switchWorkspaceView(false));$('#view-preview').addEventListener('click',()=>switchWorkspaceView(true));
 const priorOpenSection=openSection;openSection=function(next){switchWorkspaceView(false);priorOpenSection(next);};
+
+$('#import-resume-button').addEventListener('click',()=>$('#import').click());

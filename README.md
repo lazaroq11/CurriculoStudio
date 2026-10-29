@@ -4,9 +4,9 @@ Editor de currículos para qualquer profissão. Aplicação estática: sem cadas
 
 ## Executar
 
-Nesta pasta, rode `npm run dev` e abra http://localhost:4173. O servidor usa Node.js e não precisa de dependências adicionais.
+Nesta pasta, rode `npm install` e depois `npm run dev`. Abra http://localhost:4173. Para gerar a versão de publicação, execute `npm run build`; os arquivos finais ficam em `dist/`.
 
-Para carregar o currículo anterior, use **Importar JSON ou HTML** e escolha `curriculo.html` da pasta superior ou um backup JSON. O arquivo é processado no navegador. O importador de HTML reconhece o formato original deste projeto; HTMLs arbitrários e PDFs não são importados.
+Use **Importar currículo** para escolher PDF com texto selecionável, Word (.docx), texto (.txt), o HTML original deste projeto ou um backup JSON. PDF, Word e texto passam por uma tela de revisão antes da criação de uma nova versão. Confira nome, contato e seções; você também pode corrigir e reprocessar o texto extraído. Arquivos são processados no navegador, sem envio a servidor. A importação textual não copia foto nem diagramação. PDF escaneado precisa de OCR prévio; documentos com colunas e layouts complexos podem ter a ordem de leitura alterada. Limites: 10 MB, até 20 páginas em PDF e 150 mil caracteres extraídos. Arquivos .doc devem ser convertidos para .docx ou PDF. JSON e HTML do projeto mantêm o fluxo de importação direta.
 
 ## Fluxo de uso
 
@@ -18,6 +18,7 @@ Use o menu Arquivo para criar outro currículo, duplicar, importar ou baixar bac
 
 ## Recursos
 
+- Importação local de PDF, Word e texto com extração e revisão do preenchimento.
 - Novo currículo do zero e cópias por vaga.
 - Dados pessoais, resumo, competências, experiências, formação, projetos, cursos, certificações e idiomas.
 - Competências por etiquetas: digite e pressione Enter ou clique em Adicionar. Não é preciso separar por vírgula. Também é possível colar listas separadas por vírgulas, ponto e vírgula ou linhas.
@@ -59,7 +60,7 @@ Os dados usam localStorage: não há sincronização entre dispositivos e eles p
 
 Este repositório contém somente o aplicativo. Não inclua currículos, PDFs ou backups pessoais ao publicar.
 
-No painel da Vercel, importe o repositório CurriculoStudio e mantenha a raiz do repositório como Root Directory. Use preset Other, sem Build Command e Output Directory `.`. Também pode usar a CLI autenticada na raiz do repositório.
+No painel da Vercel, importe o repositório CurriculoStudio e mantenha a raiz do repositório como Root Directory. Use preset Other. O `vercel.json` configura Build Command `npm run build` e Output Directory `dist`. A instalação usa as versões do `package-lock.json`. Também pode usar a CLI autenticada na raiz do repositório.
 
 O aplicativo é estático. `server.cjs` serve apenas o ambiente local. Não é preciso chave de API ou variável de ambiente. O site começa com exemplos genéricos; os currículos de cada visitante ficam no navegador dele.
 
@@ -73,5 +74,7 @@ O aplicativo é estático. `server.cjs` serve apenas o ambiente local. Não é p
 - `tools.js`: etiquetas, tópicos, revisão, tradução e exportação.
 - `photo.js`: upload local, redução e enquadramento da foto.
 - `workspace.js`: navegação em três etapas, arquivos e identificação da versão.
+- `resume-import.js`: extração local e revisão de dados importados, com PDF.js e Mammoth.
+- `build.cjs`: cópia dos arquivos públicos e leitores locais para publicação, sem incluir currículos pessoais.
 - `server.cjs`: servidor local com rotas explícitas; não disponibiliza arquivos da pasta superior.
 - `vercel.json`: configuração de hospedagem.
