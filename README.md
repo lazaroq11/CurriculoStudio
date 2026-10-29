@@ -22,7 +22,8 @@ Use o menu Arquivo para criar outro currículo, duplicar, importar ou baixar bac
 - Dados pessoais, resumo, competências, experiências, formação, projetos, cursos, certificações e idiomas.
 - Competências por etiquetas: digite e pressione Enter ou clique em Adicionar. Não é preciso separar por vírgula. Também é possível colar listas separadas por vírgulas, ponto e vírgula ou linhas.
 - Experiências com um campo por tópico; adição, remoção e ordenação de itens.
-- Quatro composições diferentes: Essencial ATS (uma coluna), Editorial (títulos em faixa lateral), Barra lateral (painel de contatos e competências) e Linha do tempo (eixo cronológico).
+- Cinco composições diferentes: Retrato (foto no cabeçalho), Essencial ATS (uma coluna), Editorial (títulos em faixa lateral), Barra lateral (painel de contatos e competências) e Linha do tempo (eixo cronológico).
+- Foto opcional no modelo Retrato: JPG, PNG ou WebP até 8 MB; ajuste horizontal/vertical e formato circular ou retangular. A imagem é reduzida no navegador e incorporada ao PDF, ao HTML e ao backup, sem upload para um servidor.
 - Controle de ordem, visibilidade de seções, cor, tamanho de texto e espaçamento.
 - Prévia em largura A4, escalada para o espaço disponível.
 - Revisão de preenchimento e comparação textual com termos da vaga, com indicação de onde o termo aparece. Não representa nota oficial ou probabilidade de aprovação.
@@ -70,6 +71,7 @@ O aplicativo é estático. `server.cjs` serve apenas o ambiente local. Não é p
 - `app.js`: dados, importação e editor principal.
 - `document.js`: modelos, seções e exportação textual.
 - `tools.js`: etiquetas, tópicos, revisão, tradução e exportação.
+- `photo.js`: upload local, redução e enquadramento da foto.
 - `workspace.js`: navegação em três etapas, arquivos e identificação da versão.
 - `server.cjs`: servidor local com rotas explícitas; não disponibiliza arquivos da pasta superior.
 - `vercel.json`: configuração de hospedagem.
