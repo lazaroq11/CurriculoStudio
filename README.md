@@ -22,7 +22,7 @@ Use o menu Arquivo para criar outro currículo, duplicar, importar ou baixar bac
 - Dados pessoais, resumo, competências, experiências, formação, projetos, cursos, certificações e idiomas.
 - Competências por etiquetas: digite e pressione Enter ou clique em Adicionar. Não é preciso separar por vírgula. Também é possível colar listas separadas por vírgulas, ponto e vírgula ou linhas.
 - Experiências com um campo por tópico; adição, remoção e ordenação de itens.
-- Quatro modelos de uma coluna: Essencial ATS, Editorial, Profissional e Compacto.
+- Quatro composições diferentes: Essencial ATS (uma coluna), Editorial (títulos em faixa lateral), Barra lateral (painel de contatos e competências) e Linha do tempo (eixo cronológico).
 - Controle de ordem, visibilidade de seções, cor, tamanho de texto e espaçamento.
 - Prévia em largura A4, escalada para o espaço disponível.
 - Revisão de preenchimento e comparação textual com termos da vaga, com indicação de onde o termo aparece. Não representa nota oficial ou probabilidade de aprovação.
@@ -38,7 +38,7 @@ Na seção Tradução automática, confirme o idioma atual, escolha o destino e 
 
 ## Candidaturas e ATS
 
-Os modelos usam texto selecionável, uma coluna e seções convencionais. Não há integração nem certificação pela Gupy, InHire ou qualquer outro ATS. O checklist compara campos visíveis e busca termos com limites de palavra e alguns sinônimos. Não faz interpretação semântica completa e não analisa um PDF já enviado. Inclua apenas competências verdadeiras e revise o cadastro da plataforma após a importação.
+Todos os modelos mantêm texto selecionável. O Essencial ATS usa uma coluna e seções convencionais; os outros priorizam a composição visual e podem ter uma ordem de leitura visual diferente. Para importar em plataformas de recrutamento, prefira o Essencial ATS e revise o cadastro após a importação. Não há integração nem certificação pela Gupy, InHire ou qualquer outro ATS. O checklist compara campos visíveis e busca termos com limites de palavra e alguns sinônimos. Não faz interpretação semântica completa e não analisa um PDF já enviado. Inclua apenas competências verdadeiras e revise o cadastro da plataforma após a importação.
 
 Fontes consultadas em 29/10/2026:
 - https://www.gupy.io/blog-do-emprego/preenchimento-de-curriculo
@@ -66,6 +66,7 @@ O aplicativo é estático. `server.cjs` serve apenas o ambiente local. Não é p
 
 - `index.html`: interface e navegação.
 - `styles.css`: layout responsivo.
+- `typography.css`: escala de leitura da interface e miniaturas dos modelos.
 - `app.js`: dados, importação e editor principal.
 - `document.js`: modelos, seções e exportação textual.
 - `tools.js`: etiquetas, tópicos, revisão, tradução e exportação.
