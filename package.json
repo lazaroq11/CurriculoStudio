@@ -1,0 +1,7 @@
+{
+  "name": "curriculo-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"dev": "node server.cjs"},
+  "description": "Editor local de currículos com versões por vaga e exportação PDF"
+}

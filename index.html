@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Edite seu currículo, organize versões por vaga e exporte para PDF. Os dados do editor ficam neste navegador.">
+<title>Currículo Studio — Editor de currículos</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="document.js"></script>
+<script defer src="app.js"></script>
+<script defer src="tools.js"></script>
+<script defer src="workspace.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark">C<span>↗</span></span> currículo<span class="brand-light">studio</span></a><span class="local-status" id="save-status" role="status">Salvo neste navegador</span><div class="history-actions"><button id="undo" aria-label="Desfazer alteração" title="Desfazer" disabled>↶</button><button id="redo" aria-label="Refazer alteração" title="Refazer" disabled>↷</button></div><button class="button primary" id="print">Exportar PDF <span aria-hidden="true">↗</span></button></header>
+<div class="document-bar"><div class="document-identity"><span class="document-icon" aria-hidden="true">▤</span><div class="document-picker" id="document-picker"></div><button class="quiet-icon" id="rename-profile" title="Renomear currículo" aria-label="Renomear currículo">✎</button></div><div class="document-actions"><button class="button secondary" id="open-translate">Traduzir <span aria-hidden="true">↗</span></button><details class="file-menu"><summary>Arquivo <span aria-hidden="true">⌄</span></summary><div class="file-menu-content" id="file-menu-content"></div></details><div id="status-home"></div></div></div>
+<main class="workspace">
+<aside class="sidebar">
+<div class="intro"><span class="eyebrow">SEU PRÓXIMO PASSO</span><h1>Uma vaga.<br> Uma boa versão.</h1><p>Ajuste o que importa e conte sua história com clareza.</p></div>
+<label class="field-label" for="profile-select">CURRÍCULO ATUAL</label><select id="profile-select"></select>
+<div class="version-actions"><button id="duplicate" class="button secondary">＋ Nova versão</button><button id="delete" class="icon-button" aria-label="Excluir versão atual" title="Excluir versão">×</button></div>
+<button class="text-button new-profile" id="new-profile">Criar outro currículo do zero ↗</button>
+<nav class="section-nav" aria-label="Seções do currículo">
+<button class="nav-item active" data-section="personal"><span>01</span> Dados pessoais <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="summary"><span>02</span> Resumo profissional <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="skills"><span>03</span> Habilidades <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="experience"><span>04</span> Experiências <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="education"><span>05</span> Formação <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="job"><span>06</span> Vaga e anotações <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="projects"><span>07</span> Projetos e certificados <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="languages"><span>08</span> Idiomas <span class="nav-arrow">↗</span></button>
+<div class="nav-divider"></div>
+<button class="nav-item" data-section="design"><span>◈</span> Modelos e layout <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="ats"><span>◎</span> Revisão para candidatura <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="translate"><span>文</span> Tradução automática <span class="nav-arrow">↗</span></button>
+<button class="nav-item" data-section="exports"><span>↓</span> Exportar e copiar <span class="nav-arrow">↗</span></button>
+</nav>
+<div class="backup"><span class="eyebrow">SEU CONTEÚDO, COM VOCÊ</span><p>Os dados ficam neste navegador. Faça um backup para usar em outro dispositivo.</p><button class="text-button" id="export">Baixar backup JSON ↓</button><label class="text-button import-label" for="import" role="button" tabindex="0">Importar JSON ou HTML ↑</label><input id="import" type="file" accept=".json,.html,.htm" hidden></div>
+</aside>
+<section class="editor" aria-label="Editor"><div class="content-tabs" id="content-tabs"><button data-open-section="personal">Dados</button><button data-open-section="summary">Resumo</button><button data-open-section="skills">Competências</button><button data-open-section="experience">Experiência</button><button data-open-section="education">Formação</button><details id="extra-sections"><summary>＋ Mais</summary><div><button data-open-section="projects">Projetos e cursos</button><button data-open-section="languages">Idiomas</button></div></details></div><div class="editor-heading"><div><span class="eyebrow" id="section-number">SEÇÃO 01 / 06</span><h2 id="section-title">Dados pessoais</h2></div><span class="edit-badge">EDIÇÃO</span></div><div id="form"></div><div class="editor-footer" id="editor-footer"></div></section>
+<section class="preview-panel" aria-label="Prévia do currículo"><div class="preview-toolbar"><div><span class="live-dot"></span> PRÉVIA AO VIVO</div><div class="preview-controls"><label for="font-size">Texto</label><select id="font-size"><option value="11">Compacto</option><option value="12">Padrão</option><option value="13">Maior</option></select><label for="accent">Cor</label><input id="accent" type="color" title="Cor dos títulos" value="#203c35"></div></div><div class="preview-scroll"><div class="paper-frame"><iframe id="preview" title="Prévia do currículo em formato A4"></iframe></div></div><p class="print-tip">A4 · No diálogo de impressão, escolha “Salvar como PDF” e desative cabeçalhos e rodapés.</p></section>
+</main>
+<nav class="mobile-view-switch" aria-label="Visualização do editor"><button id="view-edit" aria-pressed="true">✎ Editar</button><button id="view-preview" aria-pressed="false">▤ Ver prévia</button></nav>
+<div id="toast" role="status" class="toast" hidden></div>
+<dialog id="rename-dialog"><h2>Nome do currículo</h2><p>Use um nome que ajude a reconhecer esta versão.</p><label class="field"><span>Nome da versão</span><input id="profile-new-name" maxlength="100"></label><div class="dialog-actions"><button class="button secondary" id="cancel-rename">Cancelar</button><button class="button primary" id="confirm-rename">Salvar nome</button></div></dialog>
+<dialog id="delete-dialog"><h2>Excluir esta versão?</h2><p>As outras versões serão mantidas. Baixe um backup antes de excluir, se precisar guardar esta.</p><div class="dialog-actions"><button class="button secondary" id="cancel-delete">Cancelar</button><button class="button danger" id="confirm-delete">Excluir versão</button></div></dialog>
+</body></html>
